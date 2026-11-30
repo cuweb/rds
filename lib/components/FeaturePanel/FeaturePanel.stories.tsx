@@ -21,7 +21,7 @@ export const WithoutImage: Story = {
     title: 'Considering the Biomedical Engineering MEng?',
     preHeader: 'Check your eligibility before you apply',
     background: 'dark',
-    maxWidth: '7xl',
+    maxWidth: '5xl',
   },
   render: (args) => (
     <Main maxWidth="7xl">
