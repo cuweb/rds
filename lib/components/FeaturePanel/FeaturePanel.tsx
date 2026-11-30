@@ -31,19 +31,19 @@ const FeaturePanelWrapper = ({
   image,
 }: FeaturePanelProps) => {
   const isDark = background === 'dark'
-  const backgroundClass = isDark ? 'bg-cu-black text-white cu-prose-light' : 'bg-cu-black-50 text-cu-black-900'
-  const layoutClass = image ? 'flex flex-col' : 'cu-feature-panel-text-only grid text-sm md:text-base'
+  const backgroundClass = isDark ? 'bg-cu-black-900 text-white cu-prose-light' : 'bg-cu-black-50 text-cu-black-900'
+  const layoutClass = image ? 'flex flex-col' : 'cu-feature-panel-text-only grid'
 
   return (
     <div
       className={`cu-feature-panel mx-auto w-full ${maxWidthClasses[maxWidth]} ${backgroundClass} ${image ? '' : 'border-l-8 border-cu-red'} overflow-hidden rounded-lg md:flex`}
     >
-      <div className={`min-w-0 gap-6 p-6 md:p-12 ${image ? 'md:w-1/2' : 'w-full'} ${layoutClass}`}>
+      <div className={`text-sm md:text-base gap-6 p-6 md:p-12 ${image ? 'md:w-1/2' : 'w-full'} ${layoutClass}`}>
         <PageHeader as="h2" header={title} preHeader={preHeader} size="md" noUnderline isWhite={isDark} />
         {children}
       </div>
       {image && (
-        <div className="relative h-64 md:h-auto md:w-1/2">
+        <div className="relative hidden md:block md:h-auto md:w-1/2">
           <img
             className="absolute inset-0 h-full w-full object-cover !rounded-none !mt-0"
             src={image.src}
