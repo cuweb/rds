@@ -72,7 +72,7 @@ export const WithImage: Story = {
     title: 'Accessibility',
     preHeader: 'Collaborative Specialization',
     background: 'dark',
-    maxWidth: '7xl',
+    maxWidth: '5xl',
     image: {
       src: '/sample-imgs/cu-aerial.jpg',
       alt: 'Aerial view of Carleton University',
