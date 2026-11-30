@@ -1,12 +1,13 @@
 import React from 'react'
 import { PageHeader } from '../PageHeader/PageHeader'
+import { maxWidthClasses } from '../../utils/propClasses'
 
 export interface FeaturePanelProps {
   children?: React.ReactNode
   title: string
   preHeader?: string
   background?: 'light' | 'dark'
-  width?: 1024 | 1280
+  maxWidth?: '5xl' | '7xl'
   image?: {
     src: string
     alt: string
@@ -26,21 +27,18 @@ const FeaturePanelWrapper = ({
   title,
   preHeader,
   background = 'light',
-  width = 1280,
+  maxWidth = '7xl',
   image,
 }: FeaturePanelProps) => {
   const isDark = background === 'dark'
-  const widthClass = width === 1024 ? 'max-w-[1024px]' : 'max-w-[1280px]'
   const backgroundClass = isDark ? 'bg-cu-black text-white cu-prose-light' : 'bg-cu-black-50 text-cu-black-900'
-  const layoutClass = image
-    ? 'flex flex-col gap-6'
-    : 'grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:[&>.cu-feature-panel-content]:col-start-1 md:[&>.cu-feature-panel-actions]:col-start-2 md:[&>.cu-feature-panel-actions]:row-start-1 md:[&>.cu-feature-panel-actions]:row-span-2 md:[&>.cu-feature-panel-actions]:self-center'
+  const layoutClass = image ? 'flex flex-col' : 'cu-feature-panel-text-only grid text-sm md:text-base'
 
   return (
     <div
-      className={`cu-feature-panel mx-auto w-full ${widthClass} ${backgroundClass} ${image ? '' : 'border-l-8 border-cu-red'} overflow-hidden rounded-lg md:flex`}
+      className={`cu-feature-panel mx-auto w-full ${maxWidthClasses[maxWidth]} ${backgroundClass} ${image ? '' : 'border-l-8 border-cu-red'} overflow-hidden rounded-lg md:flex`}
     >
-      <div className={`min-w-0 p-6 md:p-12 ${image ? 'md:w-1/2' : 'w-full'} ${layoutClass}`}>
+      <div className={`min-w-0 gap-6 p-6 md:p-12 ${image ? 'md:w-1/2' : 'w-full'} ${layoutClass}`}>
         <PageHeader as="h2" header={title} preHeader={preHeader} size="md" noUnderline isWhite={isDark} />
         {children}
       </div>

@@ -20,7 +20,7 @@ export const WithoutImage: Story = {
     title: 'Considering the Biomedical Engineering MEng?',
     preHeader: 'Check your eligibility before you apply',
     background: 'dark',
-    width: 1280,
+    maxWidth: '7xl',
   },
   render: (args) => (
     <Main maxWidth="7xl">
@@ -29,14 +29,6 @@ export const WithoutImage: Story = {
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi quis velit est. Quisque convallis risus sit
             amet magna auctor luctus.
-          </p>
-          <p>
-            Sed tempus, lectus et feugiat venenatis, metus metus placerat urna, at efficitur eros lacus at dui. In
-            suscipit dui eu cursus euismod. Aliquam purus augue, tincidunt aliquet porta id, lobortis at ante. Aliquam
-            iaculis, sapien id dictum porttitor, nisi orci dapibus urna, faucibus malesuada metus odio quis dolor. Donec
-            feugiat turpis risus, at condimentum orci placerat lacinia. Suspendisse aliquam nisl et libero tincidunt
-            vulputate. Maecenas a ipsum in elit euismod eleifend. Fusce placerat elit vel dolor vulputate, id vestibulum
-            libero aliquam. Vivamus mattis nisl nec neque auctor molestie.
           </p>
         </FeaturePanel.Content>
         <FeaturePanel.Actions>
@@ -56,7 +48,7 @@ export const WithImage: Story = {
     title: 'Accessibility',
     preHeader: 'Collaborative Specialization',
     background: 'dark',
-    width: 1024,
+    maxWidth: '5xl',
     image: {
       src: '/sample-imgs/cu-aerial.jpg',
       alt: 'Aerial view of Carleton University',

@@ -1,0 +1,17 @@
+.cu-feature-panel-content.cu-prose-first-last {
+    margin-top: 0 !important;
+}
+
+@screen md {
+  .cu-feature-panel-text-only {
+    @apply grid-cols-[minmax(0,1fr)_auto];
+  }
+
+  .cu-feature-panel-text-only > .cu-feature-panel-content {
+    @apply col-start-1;
+  }
+
+  .cu-feature-panel-text-only > .cu-feature-panel-actions {
+    @apply col-start-2 row-start-1 row-span-2 self-center;
+  }
+}
