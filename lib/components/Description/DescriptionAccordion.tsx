@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { accordionStyles, type AccordionStyleType } from './Description.Styles'
+import { getAccordionStyle, type AccordionStyleType } from './Description.Styles'
 import { Icon } from '../Icon/Icon'
 
 export interface DescriptionAccordionProps {
@@ -8,53 +8,58 @@ export interface DescriptionAccordionProps {
   styleType?: AccordionStyleType
 }
 
+const iconLayer = 'absolute left-0 top-0'
+
 export const DescriptionAccordion = ({ term, children, styleType = 'default' }: DescriptionAccordionProps) => {
   const [isExpanded, setIsExpanded] = useState(false)
-  const termLabel = term && typeof term === 'string' ? 'accordion-' + term.toLowerCase().replace(/ +/g, '-') : ''
-  const variant = accordionStyles[styleType] ?? accordionStyles.default
-  const isCard = styleType === 'card'
-  const expandedClass = isExpanded ? variant.expanded : ''
+  const contentId = term ? `accordion-${term.toLowerCase().replace(/ +/g, '-')}` : ''
+  const variant = getAccordionStyle(styleType)
+
+  const toggle = () => setIsExpanded((expanded) => !expanded)
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      toggle()
+    }
+  }
 
   return (
-    <div className={`${variant.base} ${expandedClass}`}>
-      <dt className={`${variant.term}`}>
+    <div className={`group ${variant.base} ${isExpanded ? variant.expanded : ''}`} data-expanded={isExpanded}>
+      <dt className={variant.term}>
         <div
-          className={`flex items-center w-full accordion__button ${isCard && isExpanded ? 'pb-3 mb-3 border-b border-cu-black-100' : ''}`}
-          aria-expanded={isExpanded}
-          aria-controls={termLabel}
+          className={`flex items-center w-full accordion__button ${isExpanded ? variant.header : ''}`}
           role="button"
           tabIndex={0}
-          onClick={() => setIsExpanded((expanded) => !expanded)}
-          onKeyDown={(event) => {
-            if (event.target !== event.currentTarget) return
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault()
-              setIsExpanded((expanded) => !expanded)
-            }
-          }}
+          aria-expanded={isExpanded}
+          aria-controls={contentId}
+          onClick={toggle}
+          onKeyDown={handleKeyDown}
         >
           {term}
-          {isCard ? (
-            <Icon
-              name={isExpanded ? 'minus' : 'plus'}
-              size={20}
-              className={`ml-auto accordion__icon ${isExpanded ? 'text-cu-red' : 'text-cu-black-600'}`}
-              color="currentColor"
-            />
-          ) : (
-            <Icon
-              name="chevron-right"
-              size={20}
-              className={`ml-auto transition-transform ${isExpanded ? 'rotate-90' : 'rotate-0'} accordion__icon`}
-              color="#808080"
-            />
-          )}
+          <span className="relative ml-auto shrink-0 accordion__icon" style={{ width: 20, height: 20 }}>
+            {variant.icons.map((icon) => (
+              <Icon
+                key={icon.name}
+                name={icon.name}
+                size={20}
+                color={icon.color}
+                className={`${iconLayer} ${icon.className}`}
+              />
+            ))}
+          </span>
         </div>
       </dt>
 
-      <dd className={`accordion__content ${variant.desc}`} hidden={!isExpanded} id={termLabel}>
-        {children}
-      </dd>
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+        {...(isExpanded ? {} : { inert: '' })}
+      >
+        <dd className={`accordion__content min-h-0 overflow-hidden ${variant.desc}`} id={contentId}>
+          {children}
+        </dd>
+      </div>
     </div>
   )
 }
