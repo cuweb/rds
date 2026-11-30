@@ -5,6 +5,7 @@ export const iconNames = [
   { value: 'alarm-clock', label: 'Alarm clock' },
   { value: 'apartment', label: 'Apartment' },
   { value: 'apple-whole', label: 'Apple whole' },
+  { value: 'arrow-right', label: 'Arrow right' },
   { value: 'atom', label: 'Atom' },
   { value: 'balloon', label: 'Balloon' },
   { value: 'balloons', label: 'Balloons' },

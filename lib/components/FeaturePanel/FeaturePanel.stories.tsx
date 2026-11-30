@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FeaturePanel } from './FeaturePanel'
 import { Main } from '../../layouts/Main/Main'
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup'
+import { Button } from '../Button/Button'
 
 const meta: Meta<typeof FeaturePanel> = {
   title: 'Components/Feature Panel',
@@ -33,9 +34,7 @@ export const WithoutImage: Story = {
         </FeaturePanel.Content>
         <FeaturePanel.Actions>
           <ButtonGroup>
-            <a href="/apply" className="cu-button cu-button--red">
-              Upload Your Transcript
-            </a>
+            <Button color="red" icon="arrow-right" title="Upload Your Transcript" type="button" iconPosition="right" />
           </ButtonGroup>
         </FeaturePanel.Actions>
       </FeaturePanel>
@@ -69,9 +68,7 @@ export const WithImage: Story = {
         </FeaturePanel.Content>
         <FeaturePanel.Actions>
           <ButtonGroup>
-            <a href="/accessibility" className="cu-button cu-button--red">
-              Explore Accessibility
-            </a>
+            <Button color="red" icon="arrow-right" title="Upload Your Transcript" type="button" iconPosition="right" />
           </ButtonGroup>
         </FeaturePanel.Actions>
       </FeaturePanel>
