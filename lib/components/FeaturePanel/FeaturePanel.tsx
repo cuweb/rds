@@ -12,6 +12,7 @@ export interface FeaturePanelProps {
     src: string
     alt: string
   }
+  imagePosition?: 'left' | 'right'
 }
 
 export const FeaturePanelContent = ({ children }: { children: React.ReactNode }) => (
@@ -29,6 +30,7 @@ const FeaturePanelWrapper = ({
   background = 'light',
   maxWidth = '7xl',
   image,
+  imagePosition = 'right',
 }: FeaturePanelProps) => {
   const isDark = background === 'dark'
   const backgroundClass = isDark ? 'bg-cu-black-900 text-white cu-prose-light' : 'bg-cu-black-50 text-cu-black-900'
@@ -36,7 +38,7 @@ const FeaturePanelWrapper = ({
 
   return (
     <div
-      className={`cu-feature-panel mx-auto w-full ${maxWidthClasses[maxWidth]} ${backgroundClass} ${image ? '' : 'border-l-4 border-solid rounded-md fill-red-600 border-red-600 '} overflow-hidden rounded-lg md:flex`}
+      className={`cu-feature-panel mx-auto w-full ${maxWidthClasses[maxWidth]} ${backgroundClass} ${image ? '' : 'border-l-4 border-solid rounded-md fill-red-600 border-red-600 '} overflow-hidden rounded-lg md:flex ${image && imagePosition === 'left' ? 'md:flex-row-reverse' : ''}`}
     >
       <div className={`text-sm md:text-base gap-6 p-6 md:p-12 ${image ? 'md:w-1/2' : 'w-full'} ${layoutClass}`}>
         <PageHeader as="h2" header={title} preHeader={preHeader} size="md" noUnderline isWhite={isDark} />

@@ -75,3 +75,11 @@ export const WithImage: Story = {
     </Main>
   ),
 }
+
+export const WithImageLeft: Story = {
+  ...WithImage,
+  args: {
+    ...WithImage.args,
+    imagePosition: 'left',
+  },
+}
