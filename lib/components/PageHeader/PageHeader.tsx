@@ -76,7 +76,7 @@ export const PageHeaderWrapper = ({
           underlineClass,
         ].join(' ')}
       >
-        {preHeader && <span className="text-xl block font-normal">{preHeader}</span>}
+        {preHeader && <span className={`${as === 'h1' ? 'text-xl' : 'text-lg'} block font-normal`}>{preHeader}</span>}
         {header}
         {pronoun && <span className="text-xl font-light lowercase lg:text-3xl text-cu-black-500">({pronoun})</span>}
       </HeaderComponent>

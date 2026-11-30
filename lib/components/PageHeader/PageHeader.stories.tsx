@@ -36,3 +36,20 @@ export const Primary: Story = {
     )
   },
 }
+
+export const H1WithPreHeader: Story = {
+  ...Primary,
+  args: {
+    ...Primary.args,
+    preHeader: 'Section introduction',
+  },
+}
+
+export const H2WithPreHeader: Story = {
+  ...H1WithPreHeader,
+  args: {
+    ...H1WithPreHeader.args,
+    as: 'h2',
+    size: 'md',
+  },
+}
