@@ -26,6 +26,7 @@ export { FooterStandard } from './components/Footer/FooterStandard/FooterStandar
 export { Forbidden403 } from './components/ErrorMessages/Forbidden403/Forbidden403'
 export { ProgressBar } from './components/ProgressBar/ProgressBar'
 export { EmbedHubSpot } from './components/Embed/EmbedHubSpot.js'
+export { FeaturePanel } from './components/FeaturePanel/FeaturePanel'
 export { FullBanner } from './components/FullBanner/FullBanner'
 export { Figure } from './components/Figure/Figure'
 export { Icon } from './components/Icon/Icon'
