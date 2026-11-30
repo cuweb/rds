@@ -19,7 +19,7 @@ export const FeaturePanelContent = ({ children }: { children: React.ReactNode })
   <div className="cu-feature-panel-content cu-prose-first-last">{children}</div>
 )
 
-export const FeaturePanelActions = ({ children }: { children: React.ReactNode }) => (
+export const FeaturePanelCTA = ({ children }: { children: React.ReactNode }) => (
   <div className="cu-feature-panel-actions">{children}</div>
 )
 
@@ -59,9 +59,9 @@ const FeaturePanelWrapper = ({
 
 export const FeaturePanel = Object.assign(FeaturePanelWrapper, {
   Content: FeaturePanelContent,
-  Actions: FeaturePanelActions,
+  CTA: FeaturePanelCTA,
 })
 
 FeaturePanelWrapper.displayName = 'FeaturePanel'
 FeaturePanelContent.displayName = 'FeaturePanel.Content'
-FeaturePanelActions.displayName = 'FeaturePanel.Actions'
+FeaturePanelCTA.displayName = 'FeaturePanel.CTA'

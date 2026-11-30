@@ -32,11 +32,11 @@ export const WithoutImage: Story = {
             amet magna auctor luctus.
           </p>
         </FeaturePanel.Content>
-        <FeaturePanel.Actions>
+        <FeaturePanel.CTA>
           <ButtonGroup>
             <Button color="red" icon="arrow-right" title="Upload Your Transcript" type="button" iconPosition="right" />
           </ButtonGroup>
-        </FeaturePanel.Actions>
+        </FeaturePanel.CTA>
       </FeaturePanel>
     </Main>
   ),
@@ -47,7 +47,7 @@ export const WithImage: Story = {
     title: 'Accessibility',
     preHeader: 'Collaborative Specialization',
     background: 'dark',
-    maxWidth: '5xl',
+    maxWidth: '7xl',
     image: {
       src: '/sample-imgs/cu-aerial.jpg',
       alt: 'Aerial view of Carleton University',
@@ -66,11 +66,11 @@ export const WithImage: Story = {
             suscipit dui eu cursus euismod. Aliquam purus augue, tincidunt aliquet porta id, lobortis at ante.
           </p>
         </FeaturePanel.Content>
-        <FeaturePanel.Actions>
+        <FeaturePanel.CTA>
           <ButtonGroup>
             <Button color="red" icon="arrow-right" title="Upload Your Transcript" type="button" iconPosition="right" />
           </ButtonGroup>
-        </FeaturePanel.Actions>
+        </FeaturePanel.CTA>
       </FeaturePanel>
     </Main>
   ),
