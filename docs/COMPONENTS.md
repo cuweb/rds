@@ -260,6 +260,21 @@ import { Description } from '@carletonuniversity/rds'
 ;<Description title="Term" content="Definition or explanation of the term." />
 ```
 
+`Description.Accordion` accepts an optional `styleType` prop:
+
+- `default` (or omitted): bordered rows with a rotating chevron.
+- `card`: rounded, grey card rows with a plus icon. An expanded row turns white, shows a red left accent and a divider under the heading, and shows a red minus icon.
+
+Both variations animate open and close. The animation is disabled when the user prefers reduced motion.
+
+```tsx
+<Description>
+  <Description.Accordion term="Question?" styleType="card">
+    Answer text.
+  </Description.Accordion>
+</Description>
+```
+
 ---
 
 ### Details

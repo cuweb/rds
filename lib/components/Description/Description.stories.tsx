@@ -96,3 +96,18 @@ export const MultipleAccordions: Story = {
     </Main>
   ),
 }
+
+export const MultipleAccordionsCard: Story = {
+  render: (args) => (
+    <Main>
+      <PageHeader as="h2" header="Description header" size="md" />
+      <Description {...args}>
+        {descMeta.map((item) => (
+          <Description.Accordion key={item?.id} term={item?.term} styleType="card">
+            {item?.details}
+          </Description.Accordion>
+        ))}
+      </Description>
+    </Main>
+  ),
+}
