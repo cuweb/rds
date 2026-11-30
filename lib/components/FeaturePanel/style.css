@@ -2,16 +2,38 @@
   margin-top: 0 !important;
 }
 
+.cu-feature-panel-cta .cu-button {
+  @apply max-w-full whitespace-normal text-wrap;
+}
+
+.cu-feature-panel-cta .cu-button-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.cu-feature-panel-cta .cu-button > .cu-icon-left,
+.cu-feature-panel-cta .cu-button > .cu-icon-right {
+  flex-shrink: 0;
+}
+
 @screen md {
   .cu-feature-panel-text-only {
-    @apply grid-cols-[minmax(0,1fr)_auto];
+    @apply grid-cols-[minmax(0,7fr)_minmax(0,3fr)];
   }
 
   .cu-feature-panel-text-only > .cu-feature-panel-content {
     @apply col-start-1;
   }
 
-  .cu-feature-panel-text-only > .cu-feature-panel-actions {
+  .cu-feature-panel-text-only > .cu-feature-panel-cta {
     @apply col-start-2 row-start-1 row-span-2 self-center;
+  }
+
+  .cu-feature-panel-text-only .cu-buttongroup {
+    justify-content: end;
   }
 }

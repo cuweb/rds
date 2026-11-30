@@ -42,6 +42,31 @@ export const WithoutImage: Story = {
   ),
 }
 
+export const LongCTA: Story = {
+  args: {
+    ...WithoutImage.args,
+  },
+  render: (args) => (
+    <Main maxWidth="7xl">
+      <FeaturePanel {...args}>
+        <FeaturePanel.Content>
+          <p>Upload your transcript to receive preliminary feedback.</p>
+        </FeaturePanel.Content>
+        <FeaturePanel.CTA>
+          <ButtonGroup>
+            <Button
+              title="Upload Your Transcript to Receive Preliminary Feedback"
+              type="button"
+              icon="arrow-right"
+              iconPosition="right"
+            />
+          </ButtonGroup>
+        </FeaturePanel.CTA>
+      </FeaturePanel>
+    </Main>
+  ),
+}
+
 export const WithImage: Story = {
   args: {
     title: 'Accessibility',

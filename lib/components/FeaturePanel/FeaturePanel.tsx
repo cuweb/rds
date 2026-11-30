@@ -20,7 +20,7 @@ export const FeaturePanelContent = ({ children }: { children: React.ReactNode })
 )
 
 export const FeaturePanelCTA = ({ children }: { children: React.ReactNode }) => (
-  <div className="cu-feature-panel-actions">{children}</div>
+  <div className="cu-feature-panel-cta">{children}</div>
 )
 
 const FeaturePanelWrapper = ({
