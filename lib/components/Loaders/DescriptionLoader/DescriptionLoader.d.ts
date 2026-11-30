@@ -4,7 +4,7 @@ export interface DescriptionLoader {
 export declare const DescriptionLoaderWrapper: ({ children }: DescriptionLoader) => import("react/jsx-runtime").JSX.Element;
 export declare const DescriptionLoader: (({ children }: DescriptionLoader) => import("react/jsx-runtime").JSX.Element) & {
     Accordion: {
-        ({ rows }: import('./DescriptionLoaderAccordion').DescriptionLoaderAccordionProps): import("react/jsx-runtime").JSX.Element;
+        ({ rows, styleType }: import('./DescriptionLoaderAccordion').DescriptionLoaderAccordionProps): import("react/jsx-runtime").JSX.Element;
         displayName: string;
     };
     Meta: {
