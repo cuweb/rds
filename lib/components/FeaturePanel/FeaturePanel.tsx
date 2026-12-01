@@ -21,7 +21,7 @@ const FeaturePanelWrapper = ({
   reverse = false,
 }: FeaturePanelProps) => {
   const backgroundClass = isDark ? 'bg-cu-black-900 text-white cu-prose-light' : 'bg-cu-black-50 text-cu-black-900'
-  const hasImageClass = hasImage ? '' : 'border-l-4 border-solid rounded-md border-red-600'
+  const hasImageClass = hasImage ? '' : 'border-l-[5px] border-solid rounded-md border-red-600'
   const reverseClass = reverse ? 'md:flex-row-reverse' : ''
 
   return (
