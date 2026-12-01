@@ -11,13 +11,14 @@ export interface WideImageProps {
     isType?: 'light' | 'dark' | 'image';
     hasWave?: boolean;
     hasScroll?: boolean;
+    noUnderline?: boolean;
 }
 export declare const WideImageWrapper: {
-    ({ children, title, image, headerType, opacity, focalPointX, focalPointY, isType, hasScroll, hasWave, }: WideImageProps): import("react/jsx-runtime").JSX.Element;
+    ({ children, title, image, headerType, opacity, focalPointX, focalPointY, isType, hasScroll, hasWave, noUnderline, }: WideImageProps): import("react/jsx-runtime").JSX.Element;
     displayName: string;
 };
 export declare const WideImage: {
-    ({ children, title, image, headerType, opacity, focalPointX, focalPointY, isType, hasScroll, hasWave, }: WideImageProps): import("react/jsx-runtime").JSX.Element;
+    ({ children, title, image, headerType, opacity, focalPointX, focalPointY, isType, hasScroll, hasWave, noUnderline, }: WideImageProps): import("react/jsx-runtime").JSX.Element;
     displayName: string;
 } & {
     Signup: {
