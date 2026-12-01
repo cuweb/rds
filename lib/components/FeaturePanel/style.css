@@ -2,15 +2,6 @@
   @apply max-w-full whitespace-normal text-wrap;
 }
 
-.cu-feature-panel .cu-button__label {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  min-width: 0;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-}
-
 .cu-feature-panel-aside img {
   @apply absolute inset-0 h-full w-full object-cover !rounded-none !mt-0;
 }

@@ -119,32 +119,3 @@ export const WithCallToAction: Story = {
     </Main>
   ),
 }
-
-export const WithLongCallToAction: Story = {
-  args: {
-    ...WithCallToAction.args,
-    isDark: true,
-  },
-  render: (args) => (
-    <Main maxWidth="7xl">
-      <FeaturePanel {...args}>
-        <FeaturePanel.Content
-          title="Considering the Biomedical Engineering MEng?"
-          preHeader="Check your eligibility before you apply"
-        >
-          <p>Upload your transcript to receive preliminary feedback.</p>
-        </FeaturePanel.Content>
-        <FeaturePanel.Aside>
-          <ButtonGroup>
-            <Button
-              title="Upload Your Transcript to Receive Preliminary Feedback"
-              type="button"
-              icon="arrow-right"
-              iconPosition="right"
-            />
-          </ButtonGroup>
-        </FeaturePanel.Aside>
-      </FeaturePanel>
-    </Main>
-  ),
-}

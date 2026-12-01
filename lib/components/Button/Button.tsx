@@ -48,7 +48,7 @@ export const Button = ({
       {icon && iconPosition === 'left' && (
         <Icon name={icon} size={iconSize * 4} color="currentColor" className="cu-icon-left" />
       )}
-      <span className="cu-button__label">{title}</span>
+      {title}
       {icon && iconPosition === 'right' && (
         <Icon name={icon} size={iconSize * 4} color="currentColor" className="cu-icon-right" />
       )}
