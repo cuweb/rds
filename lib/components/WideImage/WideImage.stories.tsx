@@ -32,6 +32,7 @@ export const Primary: Story = {
     isType: 'light',
     hasWave: false,
     hasScroll: false,
+    noUnderline: true,
   },
   render: (args) => {
     return (
