@@ -1,67 +1,43 @@
 import React from 'react'
-import { PageHeader } from '../PageHeader/PageHeader'
 import { maxWidthClasses } from '../../utils/propClasses'
+import { FeaturePanelContent } from './FeaturePanelContent'
+import { FeaturePanelAside } from './FeaturePanelAside'
 
 export interface FeaturePanelProps {
   children?: React.ReactNode
-  title: string
-  preHeader?: string
-  background?: 'light' | 'dark'
+  isDark?: boolean
   maxWidth?: '5xl' | '7xl'
-  image?: {
-    src: string
-    alt: string
-  }
-  imagePosition?: 'left' | 'right'
+  hasImage?: boolean
+  reverse?: boolean
 }
 
-export const FeaturePanelContent = ({ children }: { children: React.ReactNode }) => (
-  <div className="cu-feature-panel-content cu-prose-first-last">{children}</div>
-)
-
-export const FeaturePanelCTA = ({ children }: { children: React.ReactNode }) => (
-  <div className="cu-feature-panel-cta">{children}</div>
-)
+export const FeaturePanelContext = React.createContext({ isDark: false, hasImage: false, reverse: false })
 
 const FeaturePanelWrapper = ({
   children,
-  title,
-  preHeader,
-  background = 'light',
+  isDark = false,
   maxWidth = '7xl',
-  image,
-  imagePosition = 'right',
+  hasImage = false,
+  reverse = false,
 }: FeaturePanelProps) => {
-  const isDark = background === 'dark'
   const backgroundClass = isDark ? 'bg-cu-black-900 text-white cu-prose-light' : 'bg-cu-black-50 text-cu-black-900'
-  const layoutClass = image ? 'flex flex-col' : 'cu-feature-panel-text-only grid'
+  const hasImageClass = hasImage ? '' : 'border-l-4 border-solid rounded-md border-red-600'
+  const reverseClass = reverse ? 'md:flex-row-reverse' : ''
 
   return (
-    <div
-      className={`cu-feature-panel mx-auto w-full ${maxWidthClasses[maxWidth]} ${backgroundClass} ${image ? '' : 'border-l-4 border-solid rounded-md fill-red-600 border-red-600 '} overflow-hidden rounded-lg md:flex ${image && imagePosition === 'left' ? 'md:flex-row-reverse' : ''}`}
-    >
-      <div className={`text-sm md:text-base gap-6 p-6 md:p-12 ${image ? 'md:w-1/2' : 'w-full'} ${layoutClass}`}>
-        <PageHeader as="h2" header={title} preHeader={preHeader} size="md" noUnderline isWhite={isDark} />
+    <FeaturePanelContext.Provider value={{ isDark, hasImage, reverse }}>
+      <div
+        className={`cu-feature-panel mx-auto w-full overflow-hidden rounded-lg md:flex ${maxWidthClasses[maxWidth]} ${backgroundClass} ${hasImageClass} ${reverseClass}`}
+      >
         {children}
       </div>
-      {image && (
-        <div className="relative hidden md:block md:h-auto md:w-1/2">
-          <img
-            className="absolute inset-0 h-full w-full object-cover !rounded-none !mt-0"
-            src={image.src}
-            alt={image.alt}
-          />
-        </div>
-      )}
-    </div>
+    </FeaturePanelContext.Provider>
   )
 }
 
 export const FeaturePanel = Object.assign(FeaturePanelWrapper, {
   Content: FeaturePanelContent,
-  CTA: FeaturePanelCTA,
+  Aside: FeaturePanelAside,
 })
 
 FeaturePanelWrapper.displayName = 'FeaturePanel'
-FeaturePanelContent.displayName = 'FeaturePanel.Content'
-FeaturePanelCTA.displayName = 'FeaturePanel.CTA'

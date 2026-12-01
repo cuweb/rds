@@ -9,79 +9,31 @@ const meta: Meta<typeof FeaturePanel> = {
   component: FeaturePanel,
   tags: ['autodocs'],
   parameters: {
-    controls: { sort: 'requiredFirst' },
+    docs: {
+      description: {
+        component:
+          'Use Content for the heading and text, and an optional Aside for media or other content. Set hasImage for an image aside (hidden on mobile), and reverse to place it on the left. The aside takes 50% of the desktop width for images and 25% otherwise. Set objectPosition on the image to control its focal point.',
+      },
+    },
+    controls: {
+      sort: 'requiredFirst',
+    },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof FeaturePanel>
 
-export const WithoutImage: Story = {
+export const Primary: Story = {
   args: {
-    title: 'Considering the Biomedical Engineering MEng?',
-    preHeader: 'Check your eligibility before you apply',
-    background: 'dark',
+    isDark: true,
     maxWidth: '5xl',
+    hasImage: true,
   },
   render: (args) => (
     <Main maxWidth="7xl">
       <FeaturePanel {...args}>
-        <FeaturePanel.Content>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi quis velit est. Quisque convallis risus sit
-            amet magna auctor luctus.
-          </p>
-        </FeaturePanel.Content>
-        <FeaturePanel.CTA>
-          <ButtonGroup>
-            <Button color="red" icon="arrow-right" title="Upload Your Transcript" type="button" iconPosition="right" />
-          </ButtonGroup>
-        </FeaturePanel.CTA>
-      </FeaturePanel>
-    </Main>
-  ),
-}
-
-export const LongCTA: Story = {
-  args: {
-    ...WithoutImage.args,
-  },
-  render: (args) => (
-    <Main maxWidth="7xl">
-      <FeaturePanel {...args}>
-        <FeaturePanel.Content>
-          <p>Upload your transcript to receive preliminary feedback.</p>
-        </FeaturePanel.Content>
-        <FeaturePanel.CTA>
-          <ButtonGroup>
-            <Button
-              title="Upload Your Transcript to Receive Preliminary Feedback"
-              type="button"
-              icon="arrow-right"
-              iconPosition="right"
-            />
-          </ButtonGroup>
-        </FeaturePanel.CTA>
-      </FeaturePanel>
-    </Main>
-  ),
-}
-
-export const WithImage: Story = {
-  args: {
-    title: 'Accessibility',
-    preHeader: 'Collaborative Specialization',
-    background: 'dark',
-    maxWidth: '5xl',
-    image: {
-      src: '/sample-imgs/cu-aerial.jpg',
-      alt: 'Aerial view of Carleton University',
-    },
-  },
-  render: (args) => (
-    <Main maxWidth="7xl">
-      <FeaturePanel {...args}>
-        <FeaturePanel.Content>
+        <FeaturePanel.Content title="Accessibility" preHeader="Collaborative Specialization">
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi quis velit est. Quisque convallis risus sit
             amet magna auctor luctus.
@@ -90,21 +42,83 @@ export const WithImage: Story = {
             Sed tempus, lectus et feugiat venenatis, metus metus placerat urna, at efficitur eros lacus at dui. In
             suscipit dui eu cursus euismod. Aliquam purus augue, tincidunt aliquet porta id, lobortis at ante.
           </p>
-        </FeaturePanel.Content>
-        <FeaturePanel.CTA>
           <ButtonGroup>
             <Button color="red" icon="arrow-right" title="Upload Your Transcript" type="button" iconPosition="right" />
           </ButtonGroup>
-        </FeaturePanel.CTA>
+        </FeaturePanel.Content>
+        <FeaturePanel.Aside>
+          <img
+            src="/sample-imgs/cu-aerial.jpg"
+            alt="Aerial view of Carleton University"
+            className="absolute inset-0 h-full w-full object-cover !rounded-none !mt-0"
+            style={{ objectPosition: '50% 50%' }}
+          />
+        </FeaturePanel.Aside>
       </FeaturePanel>
     </Main>
   ),
 }
 
-export const WithImageLeft: Story = {
-  ...WithImage,
+export const ImageOnLeft: Story = {
+  ...Primary,
   args: {
-    ...WithImage.args,
-    imagePosition: 'left',
+    ...Primary.args,
+    isDark: false,
+    reverse: true,
   },
+}
+
+export const WithCallToAction: Story = {
+  args: {
+    isDark: false,
+    maxWidth: '5xl',
+  },
+  render: (args) => (
+    <Main maxWidth="7xl">
+      <FeaturePanel {...args}>
+        <FeaturePanel.Content
+          title="Considering the Biomedical Engineering MEng?"
+          preHeader="Check your eligibility before you apply"
+        >
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi quis velit est. Quisque convallis risus sit
+            amet magna auctor luctus.
+          </p>
+        </FeaturePanel.Content>
+        <FeaturePanel.Aside>
+          <ButtonGroup>
+            <Button color="red" icon="arrow-right" title="Upload Your Transcript" type="button" iconPosition="right" />
+          </ButtonGroup>
+        </FeaturePanel.Aside>
+      </FeaturePanel>
+    </Main>
+  ),
+}
+
+export const WithLongCallToAction: Story = {
+  args: {
+    ...WithCallToAction.args,
+  },
+  render: (args) => (
+    <Main maxWidth="7xl">
+      <FeaturePanel {...args}>
+        <FeaturePanel.Content
+          title="Considering the Biomedical Engineering MEng?"
+          preHeader="Check your eligibility before you apply"
+        >
+          <p>Upload your transcript to receive preliminary feedback.</p>
+        </FeaturePanel.Content>
+        <FeaturePanel.Aside>
+          <ButtonGroup>
+            <Button
+              title="Upload Your Transcript to Receive Preliminary Feedback"
+              type="button"
+              icon="arrow-right"
+              iconPosition="right"
+            />
+          </ButtonGroup>
+        </FeaturePanel.Aside>
+      </FeaturePanel>
+    </Main>
+  ),
 }
