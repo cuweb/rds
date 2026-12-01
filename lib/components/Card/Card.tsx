@@ -48,7 +48,7 @@ export const CardWrapper = ({
   const centerText = isCenter ? 'text-center' : ''
   const centerTextDesktop = isCenterDesktop ? 'md:text-center' : ''
   const hoverStyles = noHover ? '' : 'group hover:shadow-cu-black-200 dark:hover:shadow-none'
-  const addRedBorder = leftBorder ? 'border-l-8 border-l-cu-red' : ''
+  const addRedBorder = leftBorder ? 'border-l-[5px] border-l-cu-red' : ''
   const noImageStyles = noImage ? 'cu-card--no-image' : ''
 
   return (

@@ -43,7 +43,7 @@ export const accordionStyles: AccordionStyle[] = [
   {
     type: 'card',
     base: `accordion grid rounded-lg border border-cu-black-100 bg-cu-black-50 px-6 py-4 mb-3`,
-    expanded: `bg-white border-l-8 border-l-cu-red`,
+    expanded: `bg-white border-l-[5px] border-l-cu-red`,
     header: `pb-3 mb-3 border-b border-cu-black-100`,
     term: `font-semibold not-prose`,
     desc: `!p-0 md:p-0 mt-0 md:mt-0`,

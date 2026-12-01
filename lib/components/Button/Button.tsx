@@ -7,6 +7,7 @@ export interface ButtonProp extends React.ComponentPropsWithoutRef<'button'> {
   isSmall?: boolean
   isFull?: boolean
   isDisabled?: boolean
+  iconPosition?: 'left' | 'right'
 }
 export interface ButtonTitleProps extends ButtonProp {
   title: string
@@ -23,6 +24,7 @@ export const Button = ({
   color = 'red',
   title,
   icon,
+  iconPosition = 'left',
   type = 'button',
   isSmall,
   isFull,
@@ -43,8 +45,13 @@ export const Button = ({
       disabled={isDisabled ? true : false}
       {...rest}
     >
-      {icon && <Icon name={icon} size={iconSize * 4} color="currentColor" />}
+      {icon && iconPosition === 'left' && (
+        <Icon name={icon} size={iconSize * 4} color="currentColor" className="cu-icon-left" />
+      )}
       {title}
+      {icon && iconPosition === 'right' && (
+        <Icon name={icon} size={iconSize * 4} color="currentColor" className="cu-icon-right" />
+      )}
     </button>
   )
 }
