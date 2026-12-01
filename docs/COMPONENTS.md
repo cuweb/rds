@@ -454,8 +454,13 @@ Full-width image section.
 
 ```tsx
 import { WideImage } from '@carletonuniversity/rds'
-;<WideImage src="/wide-image.jpg" alt="Description" caption="Image caption" />
+;<WideImage title="Wide image" image="/wide-image.jpg" />
+;<WideImage title="Wide image with underline" noUnderline={false} />
 ```
+
+| Prop          | Type      | Default | Description                             |
+| ------------- | --------- | ------- | --------------------------------------- |
+| `noUnderline` | `boolean` | `true`  | Hides the header underline when enabled |
 
 ---
 

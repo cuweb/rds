@@ -18,6 +18,7 @@ export interface WideImageProps {
   isType?: 'light' | 'dark' | 'image'
   hasWave?: boolean
   hasScroll?: boolean
+  noUnderline?: boolean
 }
 
 const handleScroll = () => {
@@ -39,6 +40,7 @@ export const WideImageWrapper = ({
   isType = 'light',
   hasScroll,
   hasWave,
+  noUnderline = true,
 }: WideImageProps) => {
   if (!opacityValues.includes(opacity)) {
     console.warn(`Invalid opacity value: ${opacity}. It should be one of ${opacityValues.join(', ')}.`)
@@ -105,7 +107,7 @@ export const WideImageWrapper = ({
           size={headerType === 'h1' ? 'lg' : 'md'}
           isWhite={isType !== 'light' ? true : false}
           isCenter
-          noUnderline
+          noUnderline={noUnderline}
         >
           {children}
         </PageHeader>
