@@ -24,7 +24,7 @@ const meta: Meta<typeof FeaturePanel> = {
 export default meta
 type Story = StoryObj<typeof FeaturePanel>
 
-export const Primary: Story = {
+export const ImageOnRigth: Story = {
   args: {
     isDark: true,
     maxWidth: '5xl',
@@ -50,7 +50,6 @@ export const Primary: Story = {
           <img
             src="/sample-imgs/cu-aerial.jpg"
             alt="Aerial view of Carleton University"
-            className="absolute inset-0 h-full w-full object-cover !rounded-none !mt-0"
             style={{ objectPosition: '50% 50%' }}
           />
         </FeaturePanel.Aside>
@@ -60,9 +59,9 @@ export const Primary: Story = {
 }
 
 export const ImageOnLeft: Story = {
-  ...Primary,
+  ...ImageOnRigth,
   args: {
-    ...Primary.args,
+    ...ImageOnRigth.args,
     isDark: false,
     reverse: true,
   },
@@ -98,6 +97,7 @@ export const WithCallToAction: Story = {
 export const WithLongCallToAction: Story = {
   args: {
     ...WithCallToAction.args,
+    isDark: true,
   },
   render: (args) => (
     <Main maxWidth="7xl">

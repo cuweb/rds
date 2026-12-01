@@ -11,7 +11,6 @@
   overflow-wrap: anywhere;
 }
 
-.cu-feature-panel .cu-button > .cu-icon-left,
-.cu-feature-panel .cu-button > .cu-icon-right {
-  flex-shrink: 0;
+.cu-feature-panel-aside img {
+  @apply absolute inset-0 h-full w-full object-cover !rounded-none !mt-0;
 }
