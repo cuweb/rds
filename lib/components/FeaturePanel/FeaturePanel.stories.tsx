@@ -24,6 +24,32 @@ const meta: Meta<typeof FeaturePanel> = {
 export default meta
 type Story = StoryObj<typeof FeaturePanel>
 
+export const Primary: Story = {
+  args: {
+    isDark: true,
+    maxWidth: '7xl',
+  },
+  render: (args) => (
+    <Main maxWidth="7xl">
+      <FeaturePanel {...args}>
+        <FeaturePanel.Content title="Accessibility" preHeader="Collaborative Specialization">
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi quis velit est. Quisque convallis risus sit
+            amet magna auctor luctus.
+          </p>
+          <p>
+            Sed tempus, lectus et feugiat venenatis, metus metus placerat urna, at efficitur eros lacus at dui. In
+            suscipit dui eu cursus euismod. Aliquam purus augue, tincidunt aliquet porta id, lobortis at ante.
+          </p>
+          <ButtonGroup>
+            <Button color="red" icon="arrow-right" title="Upload Your Transcript" type="button" iconPosition="right" />
+          </ButtonGroup>
+        </FeaturePanel.Content>
+      </FeaturePanel>
+    </Main>
+  ),
+}
+
 export const ImageOnRigth: Story = {
   args: {
     isDark: true,
