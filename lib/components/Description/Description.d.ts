@@ -10,7 +10,7 @@ export declare const Description: {
     displayName: string;
 } & {
     Accordion: {
-        ({ term, children, styleType }: import('./DescriptionAccordion').DescriptionAccordionProps): import("react/jsx-runtime").JSX.Element;
+        ({ term, children, contentId, styleType, }: import('./DescriptionAccordion').DescriptionAccordionProps): import("react/jsx-runtime").JSX.Element;
         displayName: string;
     };
     Meta: {
