@@ -2,7 +2,7 @@
   @apply max-w-full whitespace-normal text-wrap;
 }
 
-.cu-feature-panel .cu-button-label {
+.cu-feature-panel .cu-button__label {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
