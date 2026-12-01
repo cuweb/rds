@@ -5,6 +5,7 @@ export interface ButtonProp extends React.ComponentPropsWithoutRef<'button'> {
     isSmall?: boolean;
     isFull?: boolean;
     isDisabled?: boolean;
+    iconPosition?: 'left' | 'right';
 }
 export interface ButtonTitleProps extends ButtonProp {
     title: string;
@@ -16,4 +17,4 @@ export interface ButtonNoTitleProps extends ButtonProp {
     icon: string;
     ariaLabel: string;
 }
-export declare const Button: ({ color, title, icon, type, isSmall, isFull, isDisabled, ariaLabel, ...rest }: ButtonNoTitleProps | ButtonTitleProps) => import("react/jsx-runtime").JSX.Element;
+export declare const Button: ({ color, title, icon, iconPosition, type, isSmall, isFull, isDisabled, ariaLabel, ...rest }: ButtonNoTitleProps | ButtonTitleProps) => import("react/jsx-runtime").JSX.Element;
