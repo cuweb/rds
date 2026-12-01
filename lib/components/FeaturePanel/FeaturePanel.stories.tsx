@@ -74,7 +74,7 @@ export const ImageOnRigth: Story = {
         </FeaturePanel.Content>
         <FeaturePanel.Aside>
           <img
-            src="/sample-imgs/cu-aerial.jpg"
+            src="https://picsum.photos/id/20/1920/840"
             alt="Aerial view of Carleton University"
             style={{ objectPosition: '50% 50%' }}
           />
