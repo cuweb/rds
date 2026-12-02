@@ -30,9 +30,9 @@ export interface PageHeaderProps {
 function getHeaderPadding(size: HeaderSize, isWhite: boolean, isCenter: boolean, noUnderline: boolean) {
   if (noUnderline) return ''
   const { headerPadding } = SIZE_CONFIG[size] || SIZE_CONFIG.default
-  const underlineColor = isWhite ? 'after:bg-white' : 'after:bg-cu-red'
+  const underlineColor = isWhite ? 'after:bg-cu-red after:h-0.5' : 'after:bg-cu-red after:h-px'
   const position = isCenter ? 'after:left-1/2 after:-ml-5' : 'after:left-px'
-  return `relative after:absolute after:h-px after:bottom-0 ${headerPadding} ${underlineColor} ${position}`
+  return `relative after:absolute after:bottom-0 ${headerPadding} ${underlineColor} ${position}`
 }
 
 export const PageHeaderWrapper = ({

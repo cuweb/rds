@@ -52,7 +52,7 @@ export const LayoutExamples: Story = {
             image="https://picsum.photos/id/381/600/400"
             isType="image"
             title="Wide Image Examples"
-            hasWave
+            noUnderline={false}
           >
             <p>
               Nobis voluptatem dolorum et eum doloremque cupiditate velit. Praesentium architecto a distinctio aut
